@@ -14,7 +14,12 @@ const n = contact.offices.length;
     <div class="office" data-dark>
       <picture>
         {o.imagePhone && (
-          <source media="(max-width: 809.98px)" srcset={o.imagePhone} />
+          <source
+            media="(max-width: 809.98px)"
+            srcset={
+              "https://images.pexels.com/photos/39470846/pexels-photo-39470846.jpeg"
+            }
+          />
         )}
         <img
           class="office__bg"
