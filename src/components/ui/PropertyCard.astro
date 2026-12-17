@@ -1,0 +1,208 @@
+---
+import { site } from "../../lib/site";
+import { formatArea } from "../../lib/utils";
+import Area from "../Area.astro";
+import Icon from "../Icon.astro";
+import type { CollectionEntry } from "astro:content";
+import PropertyCategory from "../PropertyCategory.astro";
+import { getLangFromUrl } from "../../lib/i18n";
+interface Props {
+  p: CollectionEntry<"properties">;
+  eager?: boolean;
+}
+const { p, eager = false } = Astro.props;
+const d = p.data;
+// const rows = [
+//   ["AREA", d.area],
+//   ["LOCATION", d.location],
+//   ["BEDROOMS", d.bedrooms],
+//   ["PRICE", d.price],
+// ];
+
+const l = await site("home", Astro.url);
+const ls = l["listings"];
+
+const rows = [
+  {
+    label: "AREA",
+    value: formatArea(d.area),
+    icon: "area",
+  },
+  // {
+  //   label: "LOCATION",
+  //   value: d.location,
+  //   icon: "location",
+  // },
+  {
+    label: "BEDROOMS",
+    value: d.bedrooms,
+    icon: "bed",
+  },
+  // {
+  //   label: "PRICE",
+  //   value: d.price,
+  //   icon: "price",
+  // },
+];
+
+const lang = getLangFromUrl(Astro.url);
+
+console.log("DETAILS", ls);
+---
+
+<a
+  class="flex flex-col gap-2 min-w-0"
+  href={`/property/${p.id}`}
+  data-filter-item
+  data-tags={d.category}
+  data-name={d.name}
+>
+  <div class="group relative aspect-[1.24] rounded-md overflow-clip">
+    <img
+      src={d.image}
+      alt={d.imageAlt}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      class="absolute inset-0 w-full h-full object-cover rounded-md"
+    />
+    <!-- .pcard__bar {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 63px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    background: linear-gradient(
+      0deg,
+      rgba(20, 27, 52, 0.15) 0%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity var(--spring-04-dur) var(--spring-04);
+  } -->
+    <div class="absolute top-3 inset-s-3 flex items-end justify-between opacity-100">
+      <!-- <span class="px-2.5 py-1.5 rounded-md c-900 bg-emerald-300 text-ink-100">
+        {d.category}
+      </span> -->
+      <PropertyCategory category={d.category} lang={lang} />
+    </div>
+
+    <span
+      class="btn btn--icon absolute inset-e-3 bottom-3 size-8 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-[opacity] duration-[var(--spring-04-dur)] ease-[var(--spring-04)]"
+      aria-hidden="true"
+    >
+      <span class="btn__icon rtl:rotate-270">
+        <Icon name="arrow" />
+      </span>
+    </span>
+
+    <!-- <div class="absolute inset-x-0 bottom-0 h-[63px] p-4 flex items-end justify-between backdrop-blur-sm opacity-0 group-hover:opacity-100 bg-[linear-gradient(0deg, rgba(20, 27, 52, 0.15) 0%, rgba(0, 0, 0, 0) 100%) transition-[opacity] duration-[var(--spring-04-dur)] ease-[var(--spring-04)]">
+      <span class="px-2 py-1 rounded-md t-body-sm c-900 bg-emerald-400 font-medium text-ink-100">
+        {d.category}
+      </span>
+      <span class="btn btn--icon" aria-hidden="true">
+        <span class="btn__icon">
+          <Icon name="arrow" />
+        </span>
+      </span>
+    </div> -->
+  </div>
+  <div class="flex flex-col gap-1 py-1 rounded-lg overflow-clip">
+    <h3 class="t-h6">{d.price}</h3>
+    <h3 class="t-h7 font-normal">{d.name}</h3>
+  </div>
+  <dl class="m-0 flex flex-col gap-3">
+    <div class="flex items-center gap-2">
+      <dt class="pcard__label flex items-center">
+        <span class="c-500">
+          <i class="hgi hgi-stroke hgi-rounded hgi-location-01 text-base"></i>
+        </span>
+      </dt>
+
+      <dd class="text-sm c-600 text-end m-0">{d.location}</dd>
+    </div>
+
+    <div class="gap-6 flex flex-wrap mt-2">
+      {rows.map(({ label, value, icon }) => (
+        <div class="flex items-center rounded-md gap-2">
+          <dt class="pcard__label flex items-center">
+            <span class="c-500 inline-flex items-center justify-center">
+              {icon === "area" && (
+                <i class="hgi hgi-stroke hgi-rounded hgi-ruler-dimension-line text-xl"></i>
+                // <i class="hgi hgi-stroke hgi-rounded hgi-square-square"></i>
+                // <i class="hgi hgi-stroke hgi-rounded hgi-square"></i>
+              )}
+              {icon === "location" && (
+                <i class="hgi hgi-stroke hgi-rounded hgi-location-01 text-lg"></i>
+              )}
+              {icon === "bed" && (
+                <i class="hgi hgi-stroke hgi-rounded hgi-bed-single-01 text-lg"></i>
+              )}
+              {icon === "price" && (
+                <i class="hgi hgi-stroke hgi-rounded hgi-tag-01 text-lg"></i>
+              )}
+            </span>
+            {/* <span class="t-caption2 font-sans">
+            {ls.details[label.toLocaleLowerCase()]}
+          </span> */}
+          </dt>
+
+          <dd class="text-base c-900 text-end m-0">{value}</dd>
+        </div>
+      ))}
+      <!-- {rows.map(([k, v]) => (
+      <div class="pcard__row">
+        <dt class="t-caption2">{k}</dt>
+        <dd class="t-body-sm c-900">{v}</dd>
+      </div>
+    ))} -->
+    </div>
+  </dl>
+</a>
+<style>
+  .pcard__bar {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 63px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    background: linear-gradient(
+      0deg,
+      rgba(20, 27, 52, 0.15) 0%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity var(--spring-04-dur) var(--spring-04);
+  }
+
+  .pcard__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 100px;
+    padding: 4px 0 8px;
+    box-shadow: inset 0 -1px 0 var(--ink-200);
+  }
+  .pcard__row:last-child {
+    box-shadow: none;
+  }
+  .pcard__row dt {
+    flex: 1;
+  }
+  .pcard__row dd {
+    margin: 0;
+    text-align: right;
+  }
+  @media (hover: hover) and (min-width: 1200px) {
+    .pcard:hover .pcard__bar {
+      opacity: 1;
+    }
+  }
+</style>

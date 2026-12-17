@@ -1,0 +1,61 @@
+---
+import WhatsApp from "../../icons/social/whatsapp.astro";
+import type { Locale } from "../../lib/i18n";
+
+interface Props {
+  phone: string;
+  message?: string;
+}
+
+const locale = Astro.currentLocale as Locale;
+const { phone = 966123456789, message = "Contact us on WhatsApp" } =
+  Astro.props;
+
+const href = `https://wa.me/${phone}`;
+const m =
+  locale === "ar" ? "تواصل معنا على الواتساب" : "Contact us on WhatsApp";
+---
+
+<!-- <a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={m}
+  class="group fixed px-5 h-12 bottom-7 right-7 rtl:right-auto rtl:left-7 z-50
+  bg-[#E8F0E9] text-[#344B3A] border border-[#D5E2D7]
+  rounded-lg flex items-center gap-2
+  transition-colors duration-200
+  hover:bg-[#DCE8DE]"
+>
+  <span class="font-medium">{m}</span>
+
+  <span class="flex items-center justify-center">
+    <WhatsApp class="h-5 w-5 text-[#527B5B]" />
+  </span>
+</a> -->
+<!-- <a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={m}
+  class="group fixed px-5 h-12 bottom-7 right-7 rtl:right-auto rtl:left-7 z-50 bg-[#F0F4F0] text-[#263A30] rounded-lg border border-[#DCE7DE] flex items-center gap-2 transition-colors duration-200 hover:bg-[#E5EEE6]"
+>
+  <span class="font-medium">{m}</span>{" "}
+  <span class="flex items-center justify-center">
+    {" "}
+    <WhatsApp class="h-6 w-6 text-[#668F72] transition-colors duration-200 group-hover:text-[#467653]" />{" "}
+  </span>{" "}
+</a> -->
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={m}
+  class="group fixed w-10 sm:w-auto sm:px-4 h-10 sm:h-11 bottom-4 right-4 rtl:right-auto rtl:left-4 z-50 sm:bottom-7 sm:right-7 sm:rtl:right-auto sm:rtl:left-7
+  bg-[#E5F1EC] text-[#365448] border border-[#D5E6DC]
+  rounded-lg flex items-center justify-center gap-2
+  transition-colors duration-200 hover:bg-[#D9EAE1]"
+>
+  <span class="font-medium hidden sm:block">{m}</span>
+  <WhatsApp class="h-5 w-5 text-[#56836B]" />
+</a>

@@ -1,0 +1,37 @@
+---
+interface Props {
+  type?: string;
+  name?: string;
+  id?: string;
+  placeholder?: string;
+  value?: string;
+  disabled?: boolean;
+  required?: boolean;
+  class?: string;
+}
+
+const {
+  type = "text",
+  name,
+  id,
+  placeholder,
+  value,
+  disabled = false,
+  required = false,
+  class: className = "",
+} = Astro.props;
+---
+
+<input
+  type={type}
+  name={name}
+  id={id}
+  placeholder={placeholder}
+  value={value}
+  disabled={disabled}
+  required={required}
+  class:list={[
+    `w-full h-11 px-4 rounded-lg border-[1.9px] border-input focus-visible:border-ring focus-visible:ring-ring/15 text-foreground placeholder:text-muted-foreground focus-visible:ring-4 transition-shadow focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50`,
+    className,
+  ]}
+/>

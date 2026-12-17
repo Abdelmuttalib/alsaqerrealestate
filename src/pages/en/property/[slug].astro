@@ -1,0 +1,1209 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Btn from "../../../components/Btn.astro";
+import Icon from "../../../components/Icon.astro";
+import Faq from "../../../components/sections/Faq.astro";
+import { getCollection } from "astro:content";
+import { site } from "../../../lib/site";
+import { formatArea } from "../../../lib/utils";
+import PropertyCategory from "../../../components/PropertyCategory.astro";
+import { getLangFromUrl } from "../../../lib/i18n";
+
+export async function getStaticPaths() {
+  const items = await getCollection("propertiesEn");
+  return items.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const d = p.data;
+const prop = await site("property", Astro.url);
+const settings = await site("settings", Astro.url);
+const L = prop.labels;
+
+const specs = [
+  {
+    label: "AREA",
+    value: formatArea(d.area),
+    icon: "area",
+  },
+  {
+    label: "FLOORS",
+    value: d.floors,
+    icon: "floor",
+  },
+  {
+    label: "BATHROOMS",
+    value: d.bathrooms,
+    icon: "bath",
+  },
+  {
+    label: "BEDROOMS",
+    value: d.bedrooms,
+    icon: "bed",
+  },
+  {
+    label: "LOCATION",
+    value: d.location,
+    icon: "location",
+  },
+  {
+    label: "BUILD-YEAR",
+    value: d.buildYear,
+    icon: "year",
+  },
+  // {
+  //   label: "PRICE",
+  //   value: d.price,
+  //   icon: "price",
+  // },
+];
+
+// const specs = [
+//   [L.area, d.area],
+//   [L.floors, d.floors],
+//   [L.bathrooms, d.bathrooms],
+//   [L.bedrooms, d.bedrooms],
+//   [L.location, d.location],
+//   [L.buildYear, d.buildYear],
+//   [L.price, d.price],
+// ];
+const rooms = (["bedroom", "bathroom", "kitchen", "exterior"] as const).filter(
+  (r) => d.gallery[r].length,
+);
+const map = `https://maps.google.com/maps?q=${encodeURIComponent(d.location)}&z=15&output=embed`;
+
+const lang = getLangFromUrl(Astro.url);
+
+const randomNumber = Math.floor(1000000 + Math.random() * 9000000);
+const randomBinary = Math.floor(Math.random() * 2);
+
+const isAvailable = randomBinary === 1;
+const availability = {
+  en: isAvailable ? "Available" : "Not Available",
+  ar: isAvailable ? "متاح" : "غير متاح",
+};
+
+const availabilityLabel = lang === "ar" ? availability.ar : availability.en;
+const referenceLabel = lang === "ar" ? "رقم الوحدة" : "Property ID";
+
+const isArabic = lang === "ar";
+---
+
+<Base
+  title={`${d.name} — AlSaqer Real Estate`}
+  description={`${d.name} in ${d.location}. ${d.area}, ${d.buildYear}. View full details, gallery, and schedule a private showing.`}
+  image={d.image}
+>
+  <section class="pd">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a class="t-body-sm link" href="/property">
+        {L.crumb}
+      </a>
+      <span class="t-body-sm c-300">/</span>
+      <span class="t-body-sm c-900 crumbs__current">{d.name}</span>
+    </nav>
+
+    <div class="pd__main">
+      <div class="w-full flex flex-col gap-2">
+        <div class="flex items-center justify-between flex-wrap flex-row w-full max-w-[var(--container)] mx-auto md:justify-between md:items-center">
+          <!-- forsale: "bg-emerald-300 text-ink-100 font-medium",
+  forrent: "bg-orange-300 text-ink-100 font-medium", -->
+          <span
+            class:list={[
+              "px-2.5 py-1 rounded-sm text-sm font-medium w-fit",
+              isAvailable
+                ? "bg-emerald-100/70 text-emerald-700"
+                : "bg-red-100/70 text-red-700",
+            ]}
+            dir={lang === "ar" ? "rtl" : "ltr"}
+          >
+            {availabilityLabel}
+          </span>
+
+          <!-- <span
+            class={`px-2.5 py-1.5 rounded-md`}
+            dir={lang === "ar" ? "rtl" : "ltr"}
+          >
+            Available
+          </span> -->
+          <!-- <span
+            class={`px-2.5 py-1.5 rounded-md`}
+            dir={lang === "ar" ? "rtl" : "ltr"}
+          >
+            Available
+          </span> -->
+          <!-- <span
+            class="px-3 py-1.5 rounded-md bg-ink-50 text-ink-700 text-sm"
+            dir={lang === "ar" ? "rtl" : "ltr"}
+          >
+            #{randomNumber}
+          </span> -->
+
+          <span class="text-sm text-ink-500 font-medium">
+            {referenceLabel}:{" "}
+            <span class="font-semibold rtl:font-medium text-foreground/90">
+              #{randomNumber}
+            </span>
+          </span>
+        </div>
+        <div class="pd__name flex flex-col sm:flex-row" data-appear="mount">
+          <h1 class="t-h2">{d.name}</h1>
+          <h2 class="t-h2">{d.price}</h2>
+          <!-- <p class="t-caption2">{d.number}</p> -->
+        </div>
+      </div>
+
+      <div class="pd__top">
+        <div class="pd__img1" data-appear="mount" style="--appear-delay:0.1s">
+          <img src={d.image} alt={d.imageAlt} />
+          <span class="pd__chip t-body">
+            <PropertyCategory
+              category={d.category}
+              lang={lang}
+              class="font-medium"
+            />
+            <!-- {d.category} -->
+          </span>
+        </div>
+        <div class="pd__side">
+          <div class="pd__img2" data-appear="mount" style="--appear-delay:0.2s">
+            <img src={d.secondaryImage} alt={d.secondaryImageAlt} />
+            {rooms.length > 0 && (
+              <button class="viewall" type="button" data-gallery-open>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 15 15"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="0.5"
+                    y="0.5"
+                    width="11"
+                    height="11"
+                    rx="2.5"
+                    fill="none"
+                    stroke="currentColor"
+                  />
+                  <path
+                    d="M3.5 14.5h8a3 3 0 0 0 3-3v-8"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <span class="t-body-sm c-900">{L.viewAll}</span>
+              </button>
+            )}
+          </div>
+          <!-- .specs__row,
+  .near__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0 8px;
+    box-shadow: inset 0 -1px 0 var(--ink-200);
+  }
+  .specs__row:last-child {
+    box-shadow: none;
+  }
+  .specs__row dt,
+  .near__row dt {
+    flex: 1;
+  } -->
+          <dl class="specs" data-appear="mount" style="--appear-delay:0.3s">
+            {specs.map(({ label, value, icon }) => (
+              <div class="specs__row flex items-center gap-2">
+                <dt class="pcard__label flex items-center gap-1">
+                  <span class="c-500 inline-flex items-center justify-center">
+                    {icon === "area" && (
+                      <i class="hgi hgi-stroke hgi-rounded hgi-ruler-dimension-line text-lg"></i>
+                      // <i class="hgi hgi-stroke hgi-rounded hgi-square-square"></i>
+                      // <i class="hgi hgi-stroke hgi-rounded hgi-square"></i>
+                    )}
+                    {icon === "location" && (
+                      <i class="hgi hgi-stroke hgi-rounded hgi-location-01 text-lg"></i>
+                    )}
+                    {icon === "bed" && (
+                      <i class="hgi hgi-stroke hgi-rounded hgi-bed-single-01 text-lg"></i>
+                    )}
+                    {icon === "price" && (
+                      <i class="hgi hgi-stroke hgi-rounded hgi-dollar-01 text-lg"></i>
+                    )}
+                    {icon === "floor" && (
+                      <i class="hgi hgi-stroke hgi-rounded hgi-floor-plan text-lg"></i>
+                    )}
+                    {icon === "bath" && (
+                      <i class="hgi hgi-stroke hgi-rounded hgi-bathtub-01 text-lg"></i>
+                    )}
+                    {icon === "year" && (
+                      <i class="hgi hgi-stroke hgi-rounded hgi-calendar-03 text-lg"></i>
+                    )}
+                  </span>
+                  <span class="t-body-sm font-sans">
+                    {L[label.toLocaleLowerCase()]}
+                    {/* {ls.details[label.toLocaleLowerCase()]} */}
+                  </span>
+                </dt>
+
+                <dd class="t-body c-900 text-end m-0">{value}</dd>
+              </div>
+              // <div class="specs__row">
+              //   <dt class="t-caption2">{k}</dt>
+              //   <dd class="t-body-sm c-900">{v}</dd>
+              // </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+
+      <div class="pd__content">
+        <div class="pd__left">
+          <nav
+            class="jump"
+            data-jump
+            data-jump-offset="140"
+            aria-label="Sections"
+            data-appear
+            style="--appear-y:150px"
+          >
+            <a class="jump__link t-body-sm is-active" href="#overview">
+              {L.overview}
+            </a>
+            <a class="jump__link t-body-sm" href="#highlights">
+              {L.highlights}
+            </a>
+            <a class="jump__link t-body-sm" href="#location">
+              {L.locationTitle}
+            </a>
+          </nav>
+
+          <dl
+            class="specs-grid m-0 w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 rounded-xl border divide-x divide-y divide-border border-border"
+            data-appear="mount"
+            style="--appear-delay:0.3s"
+          >
+            {specs.map(({ label, value, icon }) => (
+              <div class="flex flex-col gap-3 p-6">
+                <dt class="pcard__label flex items-center gap-2 text-foreground/80">
+                  <span class="c-500 inline-flex items-center justify-center">
+                    {icon === "area" && (
+                      <i class="hgi hgi-stroke hgi-rounded hgi-ruler-dimension-line text-lg"></i>
+                    )}
+                    {icon === "location" && (
+                      <i class="hgi hgi-stroke hgi-rounded hgi-location-01 text-lg"></i>
+                    )}
+                    {icon === "bed" && (
+                      <i class="hgi hgi-stroke hgi-rounded hgi-bed-single-01 text-lg"></i>
+                    )}
+                    {icon === "price" && (
+                      <i class="hgi hgi-stroke hgi-rounded hgi-dollar-01 text-lg"></i>
+                    )}
+                    {icon === "floor" && (
+                      <i class="hgi hgi-stroke hgi-rounded hgi-floor-plan text-lg"></i>
+                    )}
+                    {icon === "bath" && (
+                      <i class="hgi hgi-stroke hgi-rounded hgi-bathtub-01 text-lg"></i>
+                    )}
+                    {icon === "year" && (
+                      <i class="hgi hgi-stroke hgi-rounded hgi-calendar-03 text-lg"></i>
+                    )}
+                  </span>
+                  <span class="t-body font-sans capitalize">
+                    {L[label.toLocaleLowerCase()]}
+                  </span>
+                </dt>
+
+                <dd class="t-body c-900 text-start m-0 font-semibold">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div
+            class="prose pd__desc"
+            id="overview"
+            data-appear
+            style="--appear-y:150px"
+            set:html={p.rendered?.html}
+          />
+
+          <div
+            class="pd__block"
+            id="highlights"
+            data-appear
+            style="--appear-y:150px"
+          >
+            <h2 class="t-h5 pd__label">{L.highlights}</h2>
+            <ul class="hl">
+              {[0, 2, 4, 1, 3, 5]
+                .map((i) => d.highlights[i])
+                .filter(Boolean)
+                .map((h) => (
+                  <li class="hl__item">
+                    <span class="hl__check">
+                      <Icon name="check" />
+                    </span>
+                    <span class="t-caption2 c-900">{h}</span>
+                  </li>
+                ))}
+            </ul>
+          </div>
+          <div
+            class="pd__block"
+            id="location"
+            data-appear
+            style="--appear-y:150px"
+          >
+            <h2 class="t-h5 pd__label">{L.locationTitle}</h2>
+            <iframe
+              class="pd__map"
+              src={map}
+              title={`Map of ${d.location}`}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <dl class="near flex flex-col gap-1">
+              {d.nearby.map((n) => (
+                <div class="flex items-center px-3 justify-between gap-10 py-2 bg-border/30">
+                  <dt class="t-caption2">{n.place}</dt>
+                  <dd class="t-body-sm c-900">{n.time}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+
+        <aside class="pd__aside">
+          <div>
+            <!-- <a
+              href={""}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="wa-cta"
+              aria-label={`Inquire about ${d.name} on WhatsApp`}
+            >
+              <span class="wa-cta__icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M20.52 3.48A11.78 11.78 0 0 0 12.04 0C5.45 0 .09 5.36.09 11.95c0 2.1.55 4.15 1.6 5.96L0 24l6.24-1.64a11.9 11.9 0 0 0 5.79 1.48h.01c6.59 0 11.95-5.36 11.96-11.95a11.88 11.88 0 0 0-3.48-8.41ZM12.04 21.8a9.9 9.9 0 0 1-5.05-1.39l-.36-.21-3.7.97.99-3.61-.23-.37a9.85 9.85 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.82 9.82 0 0 1 2.9 7c-.01 5.45-4.45 9.89-9.94 9.89Zm5.43-7.4c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.66-2.08-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z" />
+                </svg>
+              </span>
+
+              <span class="wa-cta__content">
+                <span class="wa-cta__title">Interested in this property?</span>
+                <span class="wa-cta__subtitle">
+                  Chat with our team on WhatsApp
+                </span>
+              </span>
+
+              <span class="wa-cta__action">
+                <span>Inquire now</span>
+                <Icon name="arrow" size={18} />
+              </span>
+            </a> -->
+            <div
+              class="flex flex-col gap-5 w-full p-5 sm:p-6 rounded-xl bg-ink-50"
+              data-appear
+              style="--appear-y:20px"
+              dir={isArabic ? "rtl" : "ltr"}
+            >
+              <div class="flex flex-col gap-2">
+                <h3 class="t-h5">
+                  {isArabic
+                    ? "مهتم بهذا العقار؟"
+                    : "Interested in this property?"}
+                </h3>
+
+                <p class="t-body-sm">
+                  {isArabic
+                    ? "تواصل مع فريقنا للحصول على مزيد من التفاصيل أو لترتيب موعد للمعاينة."
+                    : "Get in touch with our team for more details or to arrange a viewing."}
+                </p>
+              </div>
+
+              <a
+                href={""}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={
+                  isArabic
+                    ? `تواصل معنا عبر واتساب بخصوص ${d.name}`
+                    : `Contact us on WhatsApp about ${d.name}`
+                }
+                class="inline-flex items-center justify-center gap-3 h-11 px-5 rounded-full bg-ink-900 text-ink-50 shrink-0 transition-colors duration-200 hover:bg-ink-800"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M20.52 3.48A11.87 11.87 0 0 0 12.07 0C5.5 0 .15 5.35.15 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.27-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.48-8.44ZM12.08 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.87 9.87 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.95 9.92Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+                </svg>
+
+                <span class="text-base">
+                  {isArabic ? "تواصل معنا عبر واتساب" : "CHAT ON WHATSAPP"}
+                </span>
+              </a>
+            </div>
+          </div>
+          <!-- <div
+            class="advisor"
+            data-appear
+            style="--appear-ease:var(--ease-inout)"
+          >
+            <img
+              class="advisor__img"
+              src={prop.advisor.image}
+              alt={prop.advisor.imageAlt}
+              loading="lazy"
+            />
+            <div class="advisor__body">
+              <div class="advisor__name">
+                <p class="t-caption2">{prop.advisor.label}</p>
+                <p class="t-h5">{prop.advisor.name}</p>
+              </div>
+              <div class="advisor__contact">
+                <a
+                  class="t-body-sm c-900"
+                  href={`tel:${prop.advisor.phone.replace(/[^+\d]/g, "")}`}
+                >
+                  {prop.advisor.phone}
+                </a>
+                <a
+                  class="t-body-sm c-900"
+                  href={`mailto:${prop.advisor.email}`}
+                >
+                  {prop.advisor.email}
+                </a>
+              </div>
+            </div>
+          </div> -->
+          <!-- <div
+            class="quiet"
+            data-appear
+            style="--appear-ease:var(--ease-inout)"
+          >
+            <div class="quiet__name">
+              <p class="t-caption2 c-300">{prop.quietList.label}</p>
+              <p class="t-body-lg c-50">{prop.quietList.text}</p>
+            </div>
+            <Btn
+              label={prop.quietList.cta.label}
+              href={prop.quietList.cta.href}
+              variant="secondary"
+            />
+          </div> -->
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <Faq set="property" imageAlt={prop.faqImageAlt} fill tightPhone rowOnTablet />
+
+  {rooms.length > 0 && (
+    <div
+      class="gallery"
+      hidden
+      data-gallery
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${d.name} photos`}
+    >
+      <div class="gallery__popup" data-jump-scroller data-lenis-prevent>
+        <div class="gallery__top">
+          <div class="gallery__bar">
+            <button
+              class="gallery__close"
+              type="button"
+              aria-label="Close gallery"
+              data-gallery-close
+            >
+              <Icon name="close" size={24} />
+            </button>
+            <Btn
+              label={settings.consultation.label}
+              href={settings.consultation.href}
+            />
+          </div>
+          <nav
+            class="jump jump--modal"
+            data-jump
+            data-jump-offset="170"
+            aria-label="Rooms"
+          >
+            {rooms.map((r, i) => (
+              <a
+                class:list={["jump__link t-body-sm", { "is-active": i === 0 }]}
+                href={`#${r}`}
+              >
+                {L.rooms[r]}
+              </a>
+            ))}
+          </nav>
+        </div>
+        {rooms.map((r) => (
+          <section class:list={["room", `room--${r}`]} id={r}>
+            <h3 class="t-h3">{L.rooms[r]}</h3>
+            <div class="room__grid">
+              {d.gallery[r].map((src) => (
+                <img
+                  src={src}
+                  alt={`${d.name}, ${L.rooms[r]}`}
+                  loading="lazy"
+                  data-lightbox
+                />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  )}
+</Base>
+
+<style>
+  .wa-cta {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid #d1e9d8;
+    border-radius: 12px;
+    background: #f0f9f2;
+    color: #14532d;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .wa-cta:hover {
+    background: #e6f5e9;
+    border-color: #a7d8b5;
+  }
+
+  .wa-cta__icon {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #16a34a;
+  }
+
+  .wa-cta__content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .wa-cta__title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #14532d;
+  }
+
+  .wa-cta__subtitle {
+    font-size: 13px;
+    color: #52745c;
+  }
+
+  .wa-cta__action {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #15803d;
+  }
+
+  @media (max-width: 480px) {
+    .wa-cta {
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .wa-cta__icon {
+      width: 42px;
+      height: 42px;
+    }
+
+    .wa-cta__action {
+      font-size: 13px;
+    }
+  }
+
+  .pd {
+    padding: 40px 20px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+  .pd .crumbs {
+    width: 100%;
+    max-width: var(--container);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .pd .crumbs__current {
+    max-width: 295px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pd__main {
+    width: 100%;
+    max-width: var(--container);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+  .pd__name {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 20px;
+    border-radius: 8px;
+    background: var(--ink-50);
+  }
+  .pd__name h1 {
+    max-width: 600px;
+    text-align: center;
+  }
+
+  .pd__top {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .pd__img1 {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 464px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .pd__img1 img,
+  .pd__img2 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pd__chip {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: var(--ink-950);
+  }
+  .pd__side {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 340px;
+    height: 464px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .pd__img2 {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    border-radius: 8px;
+    overflow: clip;
+  }
+  .viewall {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    height: 28px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--ink-50);
+    color: var(--ink-900);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color var(--spring-04-dur) var(--spring-04);
+  }
+  .viewall:hover {
+    background: var(--white);
+  }
+  .specs,
+  .near {
+    margin: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  /* Mobile: 1 column */
+  .specs-grid > div {
+    border-bottom: 1px solid var(--ink-200);
+  }
+
+  .specs-grid > div:last-child {
+    border-bottom: 0;
+  }
+
+  /* Tablet: 2 columns */
+  @media (min-width: 640px) {
+    .specs-grid > div {
+      border-right: 1px solid var(--ink-200);
+    }
+
+    .specs-grid > div:nth-child(2n) {
+      border-right: 0;
+    }
+
+    .specs-grid > div:nth-last-child(-n + 2) {
+      border-bottom: 0;
+    }
+  }
+
+  /* Desktop: 3 columns */
+  @media (min-width: 1024px) {
+    .specs-grid > div:nth-child(2n) {
+      border-right: 1px solid var(--ink-200);
+    }
+
+    .specs-grid > div:nth-child(3n) {
+      border-right: 0;
+    }
+
+    .specs-grid > div:nth-last-child(-n + 3) {
+      border-bottom: 0;
+    }
+  }
+
+  .specs__row,
+  .near__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0 10px;
+    box-shadow: inset 0 -1px 0 var(--ink-200);
+  }
+  .specs__row:last-child {
+    box-shadow: none;
+  }
+  .specs__row dt,
+  .near__row dt {
+    flex: 1;
+  }
+  .near__row {
+    gap: 100px;
+  }
+  .pd dd {
+    margin: 0;
+  }
+
+  .pd__content {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+  }
+  .pd__left {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+  }
+  .jump {
+    position: sticky;
+    top: 76px;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--ink-50);
+  }
+  .jump__link {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--ink-900);
+    transition:
+      background-color var(--spring-04-dur) var(--spring-04),
+      color var(--spring-04-dur) var(--spring-04);
+  }
+  .jump__link.is-active {
+    background: var(--ink-950);
+    color: var(--ink-50);
+  }
+  .pd__desc {
+    max-width: 700px;
+    scroll-margin-top: 116px;
+  }
+  .pd__block {
+    width: 100%;
+    max-width: 780px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    scroll-margin-top: 116px;
+  }
+  .pd__label {
+    padding-bottom: 20px;
+    box-shadow: inset 0 -1px 0 var(--ink-200);
+  }
+  .hl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .hl__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hl__item > .t-caption2 {
+    width: 204.67px;
+    flex: none;
+  }
+  .hl__check {
+    flex: none;
+    display: grid;
+    place-items: center;
+    padding: 8px;
+    border-radius: 4px;
+    background: var(--ink-50);
+    color: var(--ink-900);
+  }
+  .pd__map {
+    width: 100%;
+    height: 400px;
+    border: 0;
+    border-radius: 8px;
+  }
+
+  .pd__aside {
+    flex: 1 1 0;
+    max-width: 340px;
+    position: sticky;
+    top: 76px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .advisor {
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    background: var(--ink-50);
+  }
+  .advisor__img {
+    width: 109px;
+    flex: none;
+    contain: size;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  .advisor__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .advisor__name {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .advisor__contact {
+    height: 66px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-block: 12px;
+  }
+  .quiet {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    background: var(--ink-950);
+  }
+  .quiet__name {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* photo gallery modal */
+  .gallery {
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    background: rgba(27, 27, 40, 0.4);
+    display: flex;
+    justify-content: center;
+    opacity: 0;
+  }
+  .gallery[hidden] {
+    display: none;
+  }
+  .gallery.is-open {
+    opacity: 1;
+    transition: opacity 0.3s var(--ease-overlay);
+  }
+  .gallery__popup {
+    width: 100%;
+    max-width: var(--container);
+    height: 100vh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0 40px 80px;
+    border-radius: 8px;
+    background: var(--ink-50);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    transform: scale(0.98);
+  }
+  .gallery.is-open .gallery__popup {
+    transform: none;
+    transition: transform var(--spring-04-dur) var(--spring-04);
+  }
+  .gallery__top {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    width: 100%;
+    padding-top: 40px;
+    background: var(--ink-50);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+  .gallery__bar {
+    width: 1000px;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .gallery__close {
+    width: 24px;
+    height: 24px;
+    color: var(--ink-900);
+  }
+  .jump--modal {
+    position: static;
+    width: auto;
+  }
+  .jump--modal .jump__link {
+    flex: none;
+  }
+  .room {
+    width: 1000px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    scroll-margin-top: 170px;
+  }
+  .room__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .room__grid img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: zoom-in;
+  }
+  .room--bedroom .room__grid {
+    display: flex;
+  }
+  .room--bedroom .room__grid img {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 400px;
+  }
+  .room--exterior .room__grid {
+    row-gap: 10px;
+  }
+  .room--exterior .room__grid img:last-child {
+    grid-column: 1 / -1;
+    height: 520px;
+  }
+  :global(.lightbox) {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(27, 27, 40, 0.4);
+    cursor: zoom-out;
+    opacity: 0;
+  }
+  :global(.lightbox[hidden]) {
+    display: none;
+  }
+  :global(.lightbox.is-open) {
+    opacity: 1;
+    transition: opacity var(--spring-04-dur) var(--spring-04);
+  }
+  :global(.lightbox img) {
+    max-width: min(1000px, 100%);
+    max-height: 100%;
+    border-radius: 12px;
+  }
+
+  @media (max-width: 1199.98px) {
+    .pd {
+      padding-bottom: 40px;
+    }
+    .gallery__popup {
+      padding: 0 20px 20px;
+      gap: 32px;
+      align-items: flex-start;
+    }
+    .gallery__top {
+      padding-top: 20px;
+    }
+    .gallery__bar,
+    .room {
+      width: 100%;
+    }
+    .room__grid {
+      gap: 10px;
+    }
+    .room__grid img,
+    .room--bedroom .room__grid img {
+      height: 240px;
+    }
+    .room--exterior .room__grid {
+      display: flex;
+      flex-direction: column;
+    }
+    .room--exterior .room__grid img:last-child {
+      height: 240px;
+    }
+    .hl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 809.98px) {
+    .pd__name {
+      justify-content: flex-start;
+      gap: 20px;
+    }
+    .pd__name h1 {
+      flex: 1;
+      text-align: left;
+    }
+    .pd__top,
+    .pd__content {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .pd__content {
+      gap: 40px;
+    }
+    .pd__side {
+      max-width: none;
+      flex: none;
+    }
+    .pd__img1 {
+      flex: none;
+    }
+    .pd__left {
+      align-items: center;
+      position: relative;
+    }
+    .pd__aside {
+      position: relative;
+      top: auto;
+      max-width: none;
+    }
+    .jump__link {
+      height: 42px;
+      padding: 8px 16px;
+      align-items: center;
+    }
+    .hl__item > .t-caption2 {
+      width: auto;
+      flex: 1;
+    }
+    .quiet {
+      flex-direction: column;
+    }
+    .gallery__popup {
+      align-items: center;
+    }
+    .jump--modal {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .room--bedroom .room__grid {
+      flex-direction: column;
+    }
+    .room--bedroom .room__grid img {
+      flex: none;
+      height: 320px;
+    }
+    .room__grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .room__grid img {
+      height: 220px;
+    }
+    .room--exterior .room__grid {
+      display: grid;
+      gap: 10px 16px;
+    }
+    .room--exterior .room__grid img:last-child {
+      height: 360px;
+    }
+  }
+  @media (max-width: 480px) {
+    .room--exterior .room__grid img:last-child {
+      height: 280px;
+    }
+  }
+</style>

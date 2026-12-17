@@ -1,0 +1,46 @@
+---
+import { site } from "../lib/site";
+
+interface Props {
+  category: "for sale" | "for rent";
+  lang: "ar" | "en";
+  class?: string;
+}
+
+const { category, lang, class: className } = Astro.props;
+
+// Get property translations
+const propertyContent = await site("property", Astro.url);
+
+const translations = propertyContent.propertyCategories;
+
+const label = propertyContent?.propertyCategories[category.replace(" ", "")];
+
+// Different styles for each category
+const styles = {
+  forsale: "bg-emerald-300 text-ink-100 font-medium",
+  forrent: "bg-orange-300 text-ink-100 font-medium",
+};
+
+const categoryMap = {
+  "for sale": {
+    label: translations.forSale,
+    style: styles.forsale,
+  },
+  "for rent": {
+    label: translations.forRent,
+    style: styles.forrent,
+  },
+};
+
+// const { label, style } = categoryMap[category];
+
+const categoryStyle = categoryMap[category].style;
+---
+
+<span
+  class={`px-2.5 py-1.5 rounded-md ${className} ${categoryStyle}`}
+  dir={lang === "ar" ? "rtl" : "ltr"}
+>
+  {label}
+</span>

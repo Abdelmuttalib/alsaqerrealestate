@@ -1,0 +1,14 @@
+---
+import { formatArea } from "../lib/utils";
+
+interface Props {
+  value: string;
+  class?: string;
+}
+
+const { value, class: className } = Astro.props;
+
+const formattedArea = formatArea(value);
+---
+
+<span class={className}>{formattedArea}</span>

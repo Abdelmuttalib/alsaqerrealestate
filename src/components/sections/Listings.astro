@@ -1,0 +1,42 @@
+---
+import Btn from "../Btn.astro";
+import PropertyCard from "../ui/PropertyCard.astro";
+import { getCollection } from "astro:content";
+import { site } from "../../lib/site";
+const { listings } = await site("home", Astro.url);
+const all = (await getCollection("properties")).sort((a, b) =>
+  a.data.number.localeCompare(b.data.number),
+);
+const items = all.slice(0, listings.count);
+---
+
+<section class="bg-white py-20" id="listings">
+  <div class="flex flex-col gap-10">
+    <div class="max-w-[var(--container)] mx-auto px-2 sm:px-3 md:px-4 xl:px-6 w-full">
+      <div class="section-head">
+        <div class="section-head__title">
+          <p class="t-caption2" data-appear>
+            {listings.label}
+          </p>
+          <h2 class="t-h2" data-appear style="--appear-delay:0.1s">
+            {listings.title}
+          </h2>
+        </div>
+        <div data-appear style="--appear-delay:0.2s">
+          <Btn label={listings.cta.label} href={listings.cta.href} />
+        </div>
+      </div>
+    </div>
+    <div class="max-w-[110rem] mx-auto px-2 sm:px-3 md:px-4 xl:px-6 w-full">
+      <div
+        class="grid grid-cols-1 gap-5 gap-y-10 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4"
+        data-appear
+        style="--appear-delay:0.3s"
+      >
+        {items.map((p) => (
+          <PropertyCard p={p} />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

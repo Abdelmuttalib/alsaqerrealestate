@@ -1,0 +1,435 @@
+/*
+
+AlSaqer design tokens.
+Single source of truth for the design system.
+Breakpoints:
+Desktop >= 1200px
+Tablet 810px–1199px
+Phone < 810px */
+
+/* ========================================================= TAILWIND THEME Expose existing CSS variables as Tailwind utilities. ========================================================= */
+
+@theme inline {
+  /* Colors */
+  --color-ink-950: var(--ink-950);
+  --color-ink-900: var(--ink-900);
+  --color-ink-800: var(--ink-800);
+  --color-ink-700: var(--ink-700);
+  --color-ink-600: var(--ink-600);
+  --color-ink-500: var(--ink-500);
+  --color-ink-400: var(--ink-400);
+  --color-ink-300: var(--ink-300);
+  --color-ink-200: var(--ink-200);
+  --color-ink-50: var(--ink-50);
+  --color-white: var(--white);
+  --color-error: var(--error);
+
+  /* Fonts */
+  --font-sans: var(--font-sans);
+  --font-caption: var(--font-caption);
+
+  /* Typography */
+  --text-h1: var(--h1);
+  --text-h2: var(--h2);
+  --text-h3: var(--h3);
+  --text-h4: var(--h4);
+  --text-h5: var(--h5);
+  --text-h6: var(--h6);
+
+  --text-body-lg: var(--body-lg);
+  --text-body: var(--body);
+  --text-body-sm: var(--body-sm);
+  --text-caption: var(--caption);
+  --text-caption2: var(--caption2);
+
+  /* Layout */
+  --container-site: var(--container);
+
+  --spacing-gutter: var(--gutter);
+  --spacing-section: var(--section-y);
+  --spacing-nav: var(--nav-h);
+
+  /* Easing */
+  --ease-appear: var(--ease-appear);
+  --ease-inout: var(--ease-inout);
+  --ease-accordion: var(--ease-accordion);
+  --ease-badge: var(--ease-badge);
+  --ease-overlay: var(--ease-overlay);
+
+  --ease-spring-04: var(--spring-04);
+  --ease-spring-05: var(--spring-05);
+  --ease-spring-055: var(--spring-055);
+
+  /* Animation durations */
+  --animate-spring-04: spring-04 var(--spring-04-dur) var(--spring-04);
+  --animate-spring-05: spring-05 var(--spring-05-dur) var(--spring-05);
+}
+
+/* ========================================================= ROOT VARIABLES ========================================================= */
+
+/* Deep Emerald	#164B3C	Primary brand
+Forest Green	#103A30	Hover / dark backgrounds
+Warm Ivory	#FAF8F3	Main background
+Sand Beige	#E9DFCE	Secondary backgrounds
+Champagne Gold	#C6A66B	Accents
+Charcoal	#252A27	Headings
+Muted Gray	#777C77	Secondary text
+White	#FFFFFF	Cards */
+
+/* Navy	#172B45
+Blue	#285B78
+Light Blue	#EAF1F5
+White	#FFFFFF
+Light Gray	#F4F5F6
+Gold	#C5A46D */
+
+/* Dark Brown	#45372D
+Terracotta	#A66A4C
+Sand	#D8C3A5
+Cream	#F8F4EC
+Olive	#777653
+Dark Text	#292723 */
+
+/* Black	#171717
+Dark Gray	#30302E
+Antique Gold	#B69A65
+Off White	#F7F6F2
+Warm Gray	#DAD7D0
+White	#FFFFFF */
+
+:root {
+  /* ---------- colours ---------- */
+
+  /* oklch(0.9698 0.0054 95.1) */
+  /* Base */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.22 0.012 155);
+
+  /* Cards */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.012 155);
+
+  /* Popovers */
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.012 155);
+
+  /* Primary - Deep Charcoal */
+  --primary: oklch(0.24 0.012 155);
+  --primary-foreground: oklch(0.965 0.005 85);
+
+  /* Secondary - Emerald Green */
+  --secondary: oklch(0.93 0.035 155);
+  --secondary-foreground: oklch(0.35 0.065 160);
+
+  /* Muted */
+  --muted: oklch(0.96 0.012 85);
+  --muted-foreground: oklch(0.53 0.018 155);
+
+  /* Accent - Soft Emerald */
+  --accent: oklch(0.92 0.045 155);
+  --accent-foreground: oklch(0.3 0.055 160);
+
+  /* Destructive */
+  --destructive: oklch(0.58 0.22 27);
+
+  /* Borders & Inputs */
+  --border: oklch(0.9 0.012 85);
+  --input: oklch(0.9 0.012 85);
+  --ring: oklch(0.52 0.09 155);
+
+  /* Charts */
+  --chart-1: oklch(0.52 0.09 155);
+  --chart-2: oklch(0.24 0.012 155);
+  --chart-3: oklch(0.7 0.08 85);
+  --chart-4: oklch(0.65 0.1 145);
+  --chart-5: oklch(0.45 0.035 45);
+
+  /* Radius */
+  --radius: 0.625rem;
+
+  /* --ink-950: rgb(20, 27, 52);
+  --ink-900: rgb(27, 27, 40);
+  --ink-800: rgb(37, 37, 48);
+  --ink-700: rgb(56, 56, 68);
+  --ink-600: rgb(81, 81, 95);
+  --ink-500: rgb(110, 110, 126);
+  --ink-400: rgb(146, 146, 160);
+  --ink-300: rgb(180, 180, 191);
+  --ink-200: rgb(213, 213, 219);
+  --ink-50: rgb(245, 245, 246);
+
+  --white: rgb(255, 255, 255);
+
+  --ink-950-15: rgba(20, 27, 52, 0.15);
+  --ink-50-20: rgba(245, 245, 246, 0.2); */
+
+  --ink-950: rgb(30, 35, 32);
+  --ink-900: rgb(38, 43, 39);
+  --ink-800: rgb(51, 56, 52);
+  --ink-700: rgb(70, 75, 71);
+  --ink-600: rgb(91, 97, 92);
+  --ink-500: rgb(119, 125, 119);
+  --ink-400: rgb(151, 157, 150);
+  --ink-300: rgb(184, 189, 182);
+  --ink-200: rgb(216, 219, 213);
+  --ink-50: rgb(246, 247, 243);
+
+  --white: rgb(255, 255, 255);
+
+  /* Transparency */
+  --ink-950-15: rgba(30, 35, 32, 0.15);
+  --ink-50-20: rgba(246, 247, 243, 0.2);
+
+  --error: rgb(251, 56, 88);
+  /* --error: rgb(210, 65, 75); */
+
+  /* --error: rgb(210, 65, 75);
+  --success: rgb(49, 143, 108);
+  --warning: rgb(198, 151, 65);
+  --info: rgb(66, 126, 160); */
+
+  /* ---------- glass panels ---------- */
+
+  /* --glass-cool: linear-gradient(
+    180deg,
+    rgba(20, 27, 52, 0) 0%,
+    rgba(20, 27, 52, 0.15) 100%
+  );
+
+  --glass-warm: linear-gradient(
+    180deg,
+    rgba(27, 27, 40, 0) 0%,
+    rgba(27, 27, 40, 0.15) 100%
+  ); */
+
+  /* Glass Gradients - Charcoal */
+  --glass-cool: linear-gradient(
+    180deg,
+    rgba(30, 35, 32, 0) 0%,
+    rgba(30, 35, 32, 0.15) 100%
+  );
+
+  --glass-warm: linear-gradient(
+    180deg,
+    rgba(38, 43, 39, 0) 0%,
+    rgba(38, 43, 39, 0.15) 100%
+  );
+
+  /* ---------- fonts ---------- */
+
+  --font-sans: "Urbanist", system-ui, sans-serif;
+  --font-caption: "Onest", system-ui, sans-serif;
+
+  /* ---------- easing ---------- */
+
+  --ease-appear: cubic-bezier(0.12, 0.23, 0.5, 1);
+  --ease-inout: cubic-bezier(0.44, 0, 0.56, 1);
+  --ease-accordion: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-badge: cubic-bezier(0.77, 0, 0.17, 1);
+  --ease-overlay: cubic-bezier(0.5, 0, 0.88, 0.77);
+
+  /* ---------- springs ---------- */
+
+  --spring-04: linear(
+    0,
+    0.015,
+    0.055,
+    0.112,
+    0.18,
+    0.254,
+    0.332,
+    0.409,
+    0.483,
+    0.554,
+    0.619,
+    0.679,
+    0.733,
+    0.781,
+    0.823,
+    0.86,
+    0.891,
+    0.918,
+    0.94,
+    0.958,
+    0.973,
+    0.985,
+    0.994,
+    1.001,
+    1.007,
+    1.01,
+    1.013,
+    1.014,
+    1.015,
+    1.015,
+    1.015,
+    1.014,
+    1.013,
+    1.012,
+    1.011,
+    1.01,
+    1.009,
+    1.007,
+    1.006,
+    1.005,
+    1
+  );
+
+  --spring-04-dur: 0.325s;
+
+  --spring-05: linear(
+    0,
+    0.014,
+    0.053,
+    0.108,
+    0.177,
+    0.253,
+    0.332,
+    0.413,
+    0.492,
+    0.568,
+    0.639,
+    0.705,
+    0.764,
+    0.817,
+    0.863,
+    0.903,
+    0.937,
+    0.965,
+    0.988,
+    1.006,
+    1.02,
+    1.031,
+    1.038,
+    1.043,
+    1.045,
+    1.046,
+    1.045,
+    1.043,
+    1.041,
+    1.038,
+    1.034,
+    1.031,
+    1.027,
+    1.023,
+    1.02,
+    1.016,
+    1.013,
+    1.011,
+    1.008,
+    1.006,
+    1
+  );
+
+  --spring-05-dur: 0.358s;
+
+  --spring-055: linear(
+    0,
+    0.015,
+    0.055,
+    0.112,
+    0.181,
+    0.257,
+    0.337,
+    0.416,
+    0.493,
+    0.567,
+    0.635,
+    0.698,
+    0.754,
+    0.804,
+    0.848,
+    0.885,
+    0.917,
+    0.944,
+    0.966,
+    0.984,
+    0.998,
+    1.008,
+    1.016,
+    1.022,
+    1.026,
+    1.028,
+    1.028,
+    1.028,
+    1.027,
+    1.026,
+    1.024,
+    1.022,
+    1.019,
+    1.017,
+    1.015,
+    1.013,
+    1.011,
+    1.009,
+    1.007,
+    1.006,
+    1
+  );
+
+  --spring-055-dur: 0.425s;
+
+  /* ---------- layout ---------- */
+
+  --container: 1240px;
+  --gutter: 20px;
+  --section-y: 40px;
+  --nav-h: 68px;
+
+  /* ---------- typography ---------- */
+
+  --h1: 32px;
+  --h2: 30px;
+  --h3: 26px;
+  --h4: 22px;
+  --h5: 18px;
+  --h6: 16px;
+
+  --body-lg: 18px;
+  --body: 16px;
+  --body-sm: 14px;
+
+  --caption: 12px;
+  --caption2: 12px;
+
+  --wordmark: 80px;
+}
+
+/* ========================================================= RESPONSIVE TOKENS ========================================================= */
+
+@media (min-width: 810px) {
+  :root {
+    --h1: 32px;
+    --h2: 38px;
+    --h3: 32px;
+    --h4: 26px;
+    --h5: 20px;
+    --h6: 18px;
+
+    --body-lg: 14px;
+
+    --caption: 10px;
+    --caption2: 10px;
+
+    --wordmark: 180px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --section-y: 80px;
+
+    --h1: 56px;
+    --h2: 48px;
+    --h3: 40px;
+    --h4: 32px;
+    --h5: 24px;
+    --h6: 20px;
+
+    --body-lg: 18px;
+
+    --caption: 12px;
+    --caption2: 12px;
+
+    --wordmark: 280px;
+  }
+}

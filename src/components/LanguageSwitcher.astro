@@ -1,0 +1,109 @@
+---
+// const pathname = Astro.url.pathname;
+// const search = Astro.url.search; // Detect the current language.
+// const isEnglish = pathname === "/en" || pathname.startsWith("/en/"); // Remove the English prefix to get the equivalent default-language path.
+// const basePath = isEnglish
+//   ? pathname.replace(`/^/en(?=/|$)/`, "") || "/"
+//   : pathname; // Generate localized URLs.
+// const arHref = `${basePath}${search}`;
+// const enHref = `/en${basePath === "/" ? "/" : basePath}${search}`;
+
+interface Props {
+  class?: string;
+  variant?: "transparent" | "dark";
+}
+
+const { class: className = "bg-white", variant = "transparent" } = Astro.props;
+
+const pathname = Astro.url.pathname;
+const search = Astro.url.search;
+const hash = Astro.url.hash;
+
+const isEnglish = pathname === "/en" || pathname.startsWith("/en/");
+
+// Remove /en prefix if present.
+const basePath = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
+// Build localized URLs.
+const arHref = `${basePath}${search}${hash}`;
+const enHref = `/en${basePath === "/" ? "/" : basePath}${search}${hash}`;
+---
+
+<div
+  class:list={[
+    "language-switcher flex items-center relative z-[20] shrink-0 border border-border rounded-md",
+    variant === "transparent" && "bg-white text-ink-900",
+    variant === "dark" && "bg-transparent text-white border-border/25",
+  ]}
+>
+  <!-- .language-switcher select {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: block;
+    min-width: 85px;
+    padding: 8px 22px 8px 8px;
+
+    border: 0;
+    outline: none;
+    border-radius: 0;
+
+    background-color: transparent;
+    color: var(--ink-900);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 5px center;
+  }
+
+  .language-switcher select option {
+    color: #141414;
+    background: white;
+  } -->
+  <select
+    class:list={[
+      "appearance-none block min-w-[85px] border-0 outline-none rounded-none font-sans text-sm font-normal cursor-pointer bg-no-repeat py-2 pr-[22px] pl-2",
+      variant === "transparent" && "bg-transparent text-ink-900",
+      variant === "dark" && "bg-transparent text-white",
+    ]}
+    aria-label="Select language"
+    data-language-switcher
+  >
+    <option
+      value={arHref}
+      selected={!isEnglish}
+      class="text-[#141414] bg-white"
+    >
+      العربية
+    </option>
+    <option value={enHref} selected={isEnglish} class="text-[#141414] bg-white">
+      English
+    </option>
+  </select>
+</div>
+<script>
+  document
+    .querySelectorAll<HTMLSelectElement>("[data-language-switcher]")
+    .forEach((select) => {
+      select.addEventListener("change", () => {
+        const hash = window.location.hash;
+        window.location.href = select.value + hash;
+      });
+    });
+</script>
+<style>
+  .language-switcher select {
+    -webkit-appearance: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 5px center;
+  }
+</style>

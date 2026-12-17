@@ -1,0 +1,474 @@
+---
+import Btn from "./Btn.astro";
+import Icon from "./Icon.astro";
+import { site } from "../lib/site";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import Input from "./ui/Input.astro";
+import Textarea from "./ui/Textarea.astro";
+
+interface Props {
+  withForm?: boolean;
+}
+const { withForm = true } = Astro.props;
+const s = await site("settings", Astro.url);
+const c = s.contact;
+// Optional: point the form at your form service (Formspree, Basin, ...).
+// Left unset, the form runs its states locally and sends nothing.
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? "";
+// https://images.pexels.com/photos/34939779/pexels-photo-34939779.jpeg
+---
+
+{withForm && (
+  <section class="contact" data-dark>
+    {/* <img
+      class="contact__bg"
+      src={
+        "https://images.pexels.com/photos/34939779/pexels-photo-34939779.jpeg"
+      }
+      alt=""
+      loading="lazy"
+      decoding="async"
+    /> */}
+    <div class="contact__scrim" aria-hidden="true"></div>
+    <div class="container contact__inner">
+      <div class="flex flex-col lg:flex-row justify-end gap-10">
+        <div class="w-full lg:max-w-md flex flex-col gap-16">
+          <div class="contact__head">
+            <div class="contact__title">
+              <p class="t-caption2 text-foreground font-sans" data-appear>
+                {c.label.replace("[", "").replace("]", "")}
+              </p>
+              <h2
+                class="t-h4 rtl:hidden text-foreground"
+                data-appear
+                style="--appear-delay:0.1s"
+              >
+                {/* {c.title} */}
+                Send a message
+              </h2>
+              <h2
+                class="hidden rtl:block font-normal t-h4 text-foreground"
+                data-appear
+                style="--appear-delay:0.1s"
+              >
+                {/* {c.title} */}
+                أرسل لنا رسالة
+              </h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-6">
+            {/* <div>
+              <h4>Contact Info</h4>
+            </div> */}
+            <div class="flex flex-col gap-12">
+              <div class="flex sm:flex-wrap sm:flex-row lg:flex-col flex-col gap-6">
+                <div class="flex flex-col gap-1.5">
+                  <span class="inline-flex items-center gap-2 font-medium rtl:font-normal">
+                    <i class="text-lg text-muted-foreground hgi hgi-stroke hgi-rounded hgi-mail-01"></i>
+                    <span class="text-muted-foreground uppercase rtl:text-sm">
+                      {c.fields.email}
+                    </span>
+                  </span>
+                  <p class="font-medium text-lg rtl:font-normal rtl:text-base">
+                    example@gmail.com
+                  </p>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <span class="inline-flex items-center gap-2 font-medium">
+                    <i class="text-lg text-muted-foreground hgi hgi-stroke hgi-rounded hgi-phone"></i>
+                    <span class="text-muted-foreground uppercase rtl:text-sm rtl:font-normal">
+                      {c.fields.phone}
+                    </span>
+                  </span>
+                  <p class="font-medium text-lg rtl:font-normal rtl:text-base">
+                    (056) 123-4567
+                  </p>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <span class="inline-flex items-center gap-2 font-medium">
+                    <i class="text-lg text-muted-foreground hgi hgi-stroke hgi-rounded hgi-location-01"></i>
+                    <span class="text-muted-foreground uppercase rtl:text-sm rtl:font-normal">
+                      {c.fields.address}
+                    </span>
+                  </span>
+                  <p class="font-medium text-lg rtl:font-normal rtl:text-base">
+                    123, Main Street, Suite 456, Riyadh, Saudi Arabia
+                  </p>
+                </div>
+              </div>
+              <div class="flex flex-col gap-4">
+                <div>
+                  <h4 class="rtl:font-normal">Follow Us</h4>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                  <div class="flex flex-col gap-1 bg-white/40 rounded-md p-3">
+                    <span class="inline-flex items-center gap-2 font-medium">
+                      <i class="text-2xl hgi hgi-stroke hgi-rounded hgi-new-twitter"></i>
+                      <span class="text-muted-foreground sr-only">twitter</span>
+                    </span>
+                  </div>
+                  <div class="flex flex-col gap-1 bg-white/40 rounded-md p-3">
+                    <span class="inline-flex items-center gap-2 font-medium">
+                      <i class="text-2xl hgi hgi-stroke hgi-rounded hgi-whatsapp"></i>
+                      <span class="text-muted-foreground sr-only">
+                        whatsapp
+                      </span>
+                    </span>
+                  </div>
+                  <div class="flex flex-col gap-1 bg-white/40 rounded-md p-3">
+                    <span class="inline-flex items-center gap-2 font-medium">
+                      <i class="text-2xl hgi hgi-stroke hgi-rounded hgi-instagram"></i>
+                      <span class="text-muted-foreground sr-only">
+                        instagram
+                      </span>
+                    </span>
+                  </div>
+                  <div class="flex flex-col gap-1 bg-white/40 rounded-md p-3">
+                    <span class="inline-flex items-center gap-2 font-medium">
+                      <i class="text-2xl hgi hgi-stroke hgi-rounded hgi-tiktok"></i>
+                      <span class="text-muted-foreground sr-only">tiktok</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <form
+          class="w-full lg:min-w-[660px] flex-1 max-w-full flex flex-col items-start gap-6 gap-y-10 p-5 md:p-9 py-6 rounded-lg bg-white"
+          // bg-[linear-gradient(180deg,rgba(30,35,32,0)_3%,rgba(30,35,32,0.15)_99%)]
+          action={endpoint || undefined}
+          method="post"
+          data-form
+          data-appear
+          style="--appear-delay:0.3s"
+        >
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+            <label class="field flex flex-col gap-3">
+              <span class="text-foreground text-sm">{c.fields.name}</span>
+              <Input type="text" name="name" placeholder="name" class="h-12" />
+            </label>
+            <label class="field flex flex-col gap-3">
+              <span class="text-foreground text-sm">{c.fields.email}</span>
+              <Input
+                type="email"
+                name="email"
+                required
+                class="h-12"
+                placeholder={`example@gmail.com`}
+              />
+            </label>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+            <label class="field flex flex-col gap-3">
+              <span class="text-foreground text-sm">{c.fields.phone}</span>
+              <Input
+                type="text"
+                name="Phone"
+                placeholder="+966123456789"
+                class="h-12"
+              />
+            </label>
+            <label class="field flex flex-col gap-3">
+              <span class="text-foreground text-sm">{c.fields.address}</span>
+              <Input
+                type="email"
+                name="email"
+                required
+                class="h-12"
+                placeholder={c.fields.address}
+              />
+            </label>
+          </div>
+          <label class="field flex flex-col gap-3">
+            <span class="text-foreground">{c.fields.message}</span>
+            <Textarea name="message" />
+          </label>
+
+          <button
+            class="submit gap-4 relative h-12 rounded-lg flex px-4 items-center justify-between bg-primary text-primary-foreground min-w-[140px] group transition-colors duration-200 ease-in-out data-[state=error]:bg-[rgba(255,34,68,0.15)] data-[state=error]:text-[var(--ink-50)]"
+            type="submit"
+            data-state="idle"
+          >
+            <span
+              class="flex-1 text-start"
+              data-label-idle={c.submit}
+              data-label-success={c.fields.success}
+              data-label-error={c.fields.error}
+            >
+              {c.submit}
+            </span>
+            <span class="inline-flex items-center group-data-[state=loading]:hidden rtl:rotate-270">
+              <Icon name="arrow" />
+            </span>
+            <span
+              class="submit__spinner group-data-[state=loading]:block hidden size-4 rounded-[50%]"
+              aria-hidden="true"
+            ></span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+)}
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <p class="t-body-lg c-50">
+          {s.brand} <span class="rtl:hidden">Real Estate</span>
+          <span class="hidden rtl:inline">العقارية</span>
+        </p>
+        <!-- <p class="t-body-sm c-200">{s.footer.description}</p> -->
+        <Btn
+          label={s.footer.cta.label}
+          href={s.footer.cta.href}
+          variant="secondary"
+        />
+      </div>
+      <div class="footer__links">
+        <div class="footer__col">
+          <p class="t-body c-50">{s.footer.socialTitle}</p>
+          <ul>
+            {s.socials.map((x: any) => (
+              <li>
+                <a
+                  class="t-body-sm link"
+                  href={x.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {x.footerLabel}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {s.footer.columns.map((col: any) => (
+          <div class="footer__col">
+            <p class="t-body c-50">{col.title}</p>
+            <ul>
+              {col.links.map((l: any) => (
+                <li>
+                  <a class="t-body-sm link" href={l.href}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="footer__bottom lg:items-center">
+      <a class="t-caption link" href={s.footer.legal.href}>
+        {s.footer.legal.label}
+      </a>
+      <p class="t-caption c-400 text-end md:text-start">{s.footer.copyright}</p>
+      <LanguageSwitcher variant="dark" />
+    </div>
+  </div>
+</footer>
+
+<style>
+  .contact {
+    position: relative;
+    min-height: 752px;
+    padding-block: 80px;
+    display: flex;
+    align-items: center;
+    overflow: clip;
+  }
+  .contact__bg {
+    position: absolute;
+    width: calc(100% + 244px);
+    height: calc(100% + 232px);
+    object-fit: cover;
+  }
+  .contact__scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--glass-warm);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .contact__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    max-width: var(--container);
+  }
+  .contact__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .contact__title {
+    flex: 1;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .contact__text {
+    flex: 1;
+    max-width: 460px;
+  }
+
+  .field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--ink-400);
+    border-radius: 0;
+    color: var(--ink-200);
+    font-family: var(--font-caption);
+    font-size: 16px;
+    line-height: 1.2;
+    padding: 0;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  .field input {
+    height: 55px;
+  }
+  .field textarea {
+    min-height: 80px;
+    padding-top: 12px;
+    resize: vertical;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    border-bottom-color: var(--white);
+  }
+
+  /* .submit {
+    position: relative;
+    min-width: 140px;
+    height: 40px;
+    padding: 4px 14px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    transition: background-color 0.2s var(--ease-inout);
+  } */
+  .submit__spinner {
+    background: conic-gradient(
+      from 0deg,
+      var(--ink-900) 7deg,
+      var(--white) 342deg
+    );
+    -webkit-mask: radial-gradient(circle, transparent 5.5px, #000 6px);
+    mask: radial-gradient(circle, transparent 5.5px, #000 6px);
+    animation: spin 1s linear infinite;
+  }
+
+  @media (hover: hover) {
+    .submit:hover .btn__icon {
+      transform: rotate(45deg);
+    }
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .footer {
+    background: black;
+    color: var(--ink-950);
+    padding-block: 60px;
+  }
+  .footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    max-width: var(--container);
+  }
+  .footer__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+  }
+  .footer__brand {
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .footer__links {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 80px;
+  }
+  .footer__col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .footer__col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .footer__col li {
+    display: flex;
+  }
+  .footer__links .link:hover,
+  .footer__bottom .link:hover {
+    color: var(--ink-50);
+  }
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .footer__bottom > * {
+    flex: 1;
+  }
+  .footer__copy {
+    text-align: right;
+  }
+
+  @media (max-width: 809.98px) {
+    .contact__head {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+    .contact__title,
+    .contact__text {
+      max-width: none;
+      width: 100%;
+    }
+
+    .footer__top {
+      flex-direction: column;
+    }
+    .footer__links {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+    }
+    .footer__bottom {
+      flex-direction: column;
+    }
+    .footer__copy {
+      text-align: left;
+    }
+  }
+</style>
