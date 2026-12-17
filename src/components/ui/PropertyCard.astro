@@ -38,6 +38,11 @@ const rows = [
     value: d.bedrooms,
     icon: "bed",
   },
+  {
+    label: "BATHROOMS",
+    value: d.bathrooms,
+    icon: "bath",
+  },
   // {
   //   label: "PRICE",
   //   value: d.price,
@@ -140,6 +145,9 @@ console.log("DETAILS", ls);
               )}
               {icon === "bed" && (
                 <i class="hgi hgi-stroke hgi-rounded hgi-bed-single-01 text-lg"></i>
+              )}
+              {icon === "bath" && (
+                <i class="hgi hgi-stroke hgi-rounded hgi-bathtub-01 text-lg"></i>
               )}
               {icon === "price" && (
                 <i class="hgi hgi-stroke hgi-rounded hgi-tag-01 text-lg"></i>
