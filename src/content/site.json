@@ -76,7 +76,9 @@
           "message": "رسالتك",
           "success": "شكراً لك، تم إرسال رسالتك بنجاح.",
           "error": "حدث خطأ أثناء الإرسال. يرجى المحاولة مرة أخرى."
-        }
+        },
+
+        "followUs": "تابعنا"
       }
     },
     "en": {
@@ -154,7 +156,9 @@
           "message": "Your message",
           "success": "Thank you",
           "error": "Something went wrong"
-        }
+        },
+
+        "followUs": "Follow Us"
       }
     }
   },
