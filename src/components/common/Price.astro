@@ -1,0 +1,32 @@
+---
+import SaudiRiyal from "../../icons/social/SaudiRiyal.astro";
+import type { Locale } from "../../lib/i18n";
+import { getDirection } from "../../lib/i18n";
+import { defaultLang } from "../../lib/i18n";
+
+interface Props {
+  amount: number;
+  locale?: Locale;
+  class?: string;
+}
+
+const { amount, locale = defaultLang, class: className = "" } = Astro.props;
+
+const formattedAmount = new Intl.NumberFormat(
+  // locale === "ar" ? "ar-SA" : "en-SA",
+  locale === "ar" ? "en-SA" : "en-SA",
+  {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+    useGrouping: true,
+  },
+).format(amount);
+---
+
+<span
+  class:list={["inline-flex items-baseline gap-2 whitespace-nowrap", className]}
+  dir={getDirection(locale) ?? "auto"}
+>
+  <span class="font-numbers">{formattedAmount}</span>
+  <SaudiRiyal class="size-[0.9em]" />
+</span>

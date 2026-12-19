@@ -8,6 +8,7 @@ import { site } from "../../lib/site";
 import { formatArea } from "../../lib/utils";
 import { getLangFromUrl } from "../../lib/i18n";
 import PropertyCategory from "../../components/PropertyCategory.astro";
+import Price from "../../components/common/Price.astro";
 
 export async function getStaticPaths() {
   const items = await getCollection("properties");
@@ -140,7 +141,10 @@ const isArabic = lang === "ar";
 
           <span class="text-sm text-ink-500 font-medium">
             {referenceLabel}:{" "}
-            <span class="font-semibold rtl:font-medium text-foreground/90">
+            <span
+              class="font-semibold text-foreground/90 font-numbers"
+              dir="rtl"
+            >
               #{randomNumber}
             </span>
           </span>
@@ -150,7 +154,15 @@ const isArabic = lang === "ar";
           data-appear="mount"
         >
           <h1 class="t-h3 text-start">{d.name}</h1>
-          <h2 class="t-h3">{d.price}</h2>
+          <h2 class="t-h3 flex gap-2">
+            {d.price}
+            <!-- <Price
+              amount={Number(
+                d.price.replace("ريال سنوياً", "").replace(/,/g, ""),
+              )}
+              locale={lang}
+            /> -->
+          </h2>
           <!-- <p class="t-caption2">{d.number}</p> -->
         </div>
       </div>
@@ -634,6 +646,10 @@ const isArabic = lang === "ar";
     color: #15803d;
   }
 
+  .pd__name h1 {
+    text-align: start;
+  }
+
   @media (max-width: 480px) {
     .wa-cta {
       gap: 12px;
@@ -689,7 +705,7 @@ const isArabic = lang === "ar";
     background: var(--ink-50);
   }
   .pd__name h1 {
-    max-width: 600px;
+    max-width: 650px;
     text-align: center;
   }
 
@@ -1136,7 +1152,7 @@ const isArabic = lang === "ar";
     }
     .pd__name h1 {
       flex: 1;
-      text-align: left;
+      text-align: start;
     }
     .pd__top,
     .pd__content {

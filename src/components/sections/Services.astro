@@ -1,6 +1,66 @@
 ---
 import Btn from "../Btn.astro";
 import { site } from "../../lib/site";
+
+const { services } = await site("home", Astro.url);
+---
+
+<section class="bg-white py-10 xl:py-20">
+  <div class="container flex flex-col gap-10 md:gap-5 xl:gap-10">
+    <!-- Header -->
+    <div class="flex flex-col gap-3">
+      <p class="t-caption2" data-appear>
+        {services.label}
+      </p>
+
+      <h2 class="t-h2" data-appear style="--appear-delay:0.1s">
+        {services.title}
+      </h2>
+    </div>
+
+    <!-- Services Stack -->
+    <div class="flex flex-col gap-5">
+      {services.items.map((s: any, i: number) => (
+        <a
+          class:list={[
+            "group sticky top-[100px] flex h-auto flex-col items-center gap-5 md:h-[500px] md:flex-row",
+            i === 2 && "max-md:top-[120px]",
+          ]}
+          href={s.href}
+          data-appear={i === 0 ? "" : undefined}
+          style={
+            i === 0
+              ? "--appear-delay:0.2s;--appear-ease:var(--ease-inout)"
+              : undefined
+          }
+        >
+          <img
+            class="h-[260px] w-full flex-none rounded-lg object-cover md:h-[500px] md:min-w-0 md:flex-1"
+            src={s.image}
+            alt="Service card property image"
+            loading="lazy"
+          />
+
+          <div class="flex h-auto w-full flex-none flex-col items-start overflow-hidden rounded-lg bg-ink-50 p-5 md:h-[500px] md:min-w-0 md:flex-1">
+            {/* <p class="t-body-sm c-300">{s.label}</p> */}
+
+            <h3 class="t-h3">{s.title}</h3>
+
+            <div class="flex h-[340px] w-full flex-none items-center md:h-auto md:flex-1">
+              <p class="t-body-sm">{s.text}</p>
+            </div>
+
+            <Btn label={s.button} variant="secondary" />
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ---
+import Btn from "../Btn.astro";
+import { site } from "../../lib/site";
 const { services } = await site("home", Astro.url);
 ---
 
@@ -35,7 +95,6 @@ const { services } = await site("home", Astro.url);
           <div class="svc__card">
             <div class="svc__progress">
               <span class="svc__line"></span>
-              <span class="svc__count">{s.counter}</span>
             </div>
             <p class="t-body-sm c-300">{s.label}</p>
             <h3 class="t-h3">{s.title}</h3>
@@ -155,4 +214,4 @@ const { services } = await site("home", Astro.url);
       height: 340px;
     }
   }
-</style>
+</style> -->

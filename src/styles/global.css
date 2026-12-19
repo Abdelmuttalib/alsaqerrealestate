@@ -104,8 +104,6 @@
 
 /* ========================================================= FONTS ========================================================= */
 
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&display=swap");
-
 @font-face {
   font-family: "Thmanyah Sans";
   src: url("../assets/fonts/thmanyahsans-Light.woff2") format("woff2");
@@ -190,7 +188,9 @@
 
 html[lang="ar"] {
   --font-sans: "Thmanyah Sans", system-ui, sans-serif;
+  --font-caption: "Thmanyah Sans", system-ui, sans-serif;
   --font-serif: "Thmanyah Serif Text", serif;
+  --weight-heading: 400;
 }
 
 /* ========================================================= BASE ========================================================= */
@@ -315,7 +315,7 @@ html[lang="ar"] {
   .t-h5,
   .t-h6 {
     font-family: var(--font-sans);
-    font-weight: 500;
+    font-weight: var(--weight-heading);
     color: var(--ink-900);
     letter-spacing: 0;
     text-wrap: balance;
@@ -645,6 +645,11 @@ html[lang="ar"] {
       height: 42px;
     }
   }
+}
+
+@utility font-numbers {
+  font-family: "Onest", sans-serif;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 /* ========================================================= ACCESSIBILITY ========================================================= */

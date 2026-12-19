@@ -41,10 +41,9 @@ const { about } = await site("home", Astro.url);
           data-appear
           style={`--appear-delay:${0.5 + i * 0.1}s`}
         >
-          <p class="stat__label t-caption2">{s.label}</p>
+          <p class="stat__label t-caption2 font-sans">{s.label}</p>
           <div class="stat__row">
             <p class="t-h2 stat__value">{s.value}</p>
-            <p class="t-caption">{s.index}</p>
           </div>
         </div>
       ))}

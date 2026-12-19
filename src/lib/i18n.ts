@@ -5,7 +5,7 @@ export const languages = {
 
 export const defaultLang = "ar";
 
-export function getLangFromUrl(url: URL) {
+export function getLangFromUrl(url: URL): Locale {
   const [, lang] = url.pathname.split("/");
 
   if (lang in languages) {

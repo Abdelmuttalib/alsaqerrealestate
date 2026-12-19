@@ -98,6 +98,8 @@ Warm Gray	#DAD7D0
 White	#FFFFFF */
 
 :root {
+  --weight-heading: 500;
+
   /* ---------- colours ---------- */
 
   /* oklch(0.9698 0.0054 95.1) */
