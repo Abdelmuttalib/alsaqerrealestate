@@ -7,9 +7,7 @@ import "@fontsource/onest/500.css";
 import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
-import StoreBadge from "../components/StoreBadge.astro";
 import Analytics from "@vercel/analytics/astro";
-import SpeedInsights from "@vercel/speed-insights/astro";
 import { getDirection, getLangFromUrl } from "../lib/i18n";
 import WhatsappFloat from "../components/common/WhatsappFloat.astro";
 import TailwindIndicator from "../components/TailwindIndicator.astro";
@@ -31,6 +29,7 @@ const {
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 const analytics = import.meta.env.PUBLIC_VERCEL_ANALYTICS === "true";
+const dev = import.meta.env.PUBLIC_NODE_ENV === "development";
 
 const lang = getLangFromUrl(Astro.url);
 const dir = getDirection(lang);
@@ -54,6 +53,8 @@ const dir = getDirection(lang);
     <meta name="twitter:card" content="summary_large_image" />
     {noindex && <meta name="robots" content="noindex" />}
 
+    <!-- hugeicons -->
+    <link rel="preconnect" href="https://use.hugeicons.com" crossorigin />
     <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css" />
 
     <script is:inline>
@@ -81,19 +82,23 @@ const dir = getDirection(lang);
     </script>
   </head>
   <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:text-primary-foreground"
+    >
+      {lang === "ar" ? "انتقل إلى المحتوى" : "Skip to content"}
+    </a>
     <Nav />
-    <main>
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <Footer withForm={withForm} />
     <WhatsappFloat phone="966123456789" />
-    <TailwindIndicator />
-    <!-- <StoreBadge /> -->
+    {dev && <TailwindIndicator />}
     <script>
       import "../scripts/entry";
     </script>
     {analytics && <Analytics />}
-    {analytics && <SpeedInsights />}
     <GoogleAnalytics />
   </body>
 </html>

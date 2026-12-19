@@ -3,8 +3,12 @@ import Btn from "./Btn.astro";
 import Icon from "./Icon.astro";
 import { site } from "../lib/site";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { getLangFromUrl } from "../lib/i18n";
 
 const s = await site("settings", Astro.url);
+
+const lang = getLangFromUrl(Astro.url);
+const homeUrl = lang === "ar" ? "/" : "/en";
 ---
 
 <!--
@@ -26,14 +30,14 @@ const s = await site("settings", Astro.url);
         <Icon name="menu" />
       </button>
     </div>
-    <a class="nav__col nav__col--tag" href="/" data-stop>
+    <a class="nav__col nav__col--tag" href={homeUrl ?? "/"} data-stop>
       <span
-        class="nav__tag t-caption2 text-base md:text-lg lg:text-xl"
+        class="nav__tag t-caption text-base md:text-lg lg:text-xl"
         data-invert
       >
         <!-- {s.tagline} -->
         <span class="block rtl:hidden">AlSaqer Real Estate</span>
-        <span class="rtl:block hidden">الصقر العقارية</span>
+        <span class="rtl:block hidden font-normal">الصقر العقارية</span>
       </span>
     </a>
     <div class="nav__col nav__col--cta gap-1" data-stop>

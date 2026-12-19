@@ -13,8 +13,6 @@ export async function site<T = any>(id: string, url?: URL): Promise<T> {
 
   const lang = url ? getLangFromUrl(url) : defaultLang;
 
-  console.log("PRINT", lang, entry);
-
   const data = entry.data as Record<string, any>;
 
   return (data[lang] ?? data[defaultLang]) as T;

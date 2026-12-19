@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   output: "static",
-  site: "https://marby.startfrom.co",
+  site: "https://alsaqerrealestate.vercel.app",
 
   i18n: {
     defaultLocale: "ar",

@@ -199,8 +199,9 @@ const categories = [...new Set(items.map((p) => p.data.category))].sort(
   .plist__grid {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
+    row-gap: 40px;
   }
   .plist__grid > :global([hidden]) {
     display: none;
@@ -261,6 +262,9 @@ const categories = [...new Set(items.map((p) => p.data.category))].sort(
   }
 
   @media (max-width: 1199.98px) {
+    .plist__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .plist,
     .pfaq {
       padding-block: 40px;
